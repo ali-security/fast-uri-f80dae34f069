@@ -43,18 +43,22 @@ function resolve (baseURI, relativeURI, options) {
   const {
     parsed: baseParsed,
     malformedAuthorityOrPort: baseMalformed,
-    malformedScheme: baseMalformedScheme
+    malformedScheme: baseMalformedScheme,
+    malformedHost: baseMalformedHost
   } = parseWithStatus(baseURI, schemelessOptions)
   const {
     parsed: relativeParsed,
     malformedAuthorityOrPort: relativeMalformed,
-    malformedScheme: relativeMalformedScheme
+    malformedScheme: relativeMalformedScheme,
+    malformedHost: relativeMalformedHost
   } = parseWithStatus(relativeURI, schemelessOptions)
   if (
     baseMalformed ||
     relativeMalformed ||
     baseMalformedScheme ||
-    relativeMalformedScheme
+    relativeMalformedScheme ||
+    baseMalformedHost ||
+    relativeMalformedHost
   ) {
     throw new Error(baseParsed.error || relativeParsed.error || 'URI is malformed.')
   }
